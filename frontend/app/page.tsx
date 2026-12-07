@@ -348,7 +348,10 @@ export default function Home() {
     e.preventDefault();
 
     try {
-      const data = await request('/admin/accounts', 'POST', account);
+      const data = await request('/admin/accounts', 'POST', {
+  ...account,
+  departmentId: account.departmentId || undefined,
+   });
 
       setNotice(
         `${data.data.role} account created for ${data.data.email}. ` +
