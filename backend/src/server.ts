@@ -951,6 +951,26 @@ async function seed() {
   // Keep demo records idempotent; a single seeded bed admission is not created automatically.
   console.log(`Demo roles ready. Shared demo password: ${demoPassword}. Demo patient: ${pat.rows[0].id}. Provider: ${provider.rows[0].id}`);
 }
-const port=Number(process.env.PORT||5000);
-seed().then(()=>app.listen(port,()=>console.log(`MediCore API running on port ${port}`)))
-  .catch(err=>{console.error('Startup failed',err.message);process.exit(1);});
+
+const port = Number(process.env.PORT || 5000);
+
+async function startServer() {
+  try {
+    if (
+      process.env.NODE_ENV !== 'production' &&
+      process.env.ENABLE_DEMO_SEED === 'true'
+    ) {
+      await seed();
+      console.log('Local demo seed completed.');
+    }
+
+    app.listen(port, () => {
+      console.log(`MediCore API running on port ${port}`);
+    });
+  } catch (err: any) {
+    console.error('Startup failed', err.message);
+    process.exit(1);
+  }
+}
+
+startServer();
