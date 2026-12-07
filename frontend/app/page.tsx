@@ -3,8 +3,7 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
-
+const API = process.env.NEXT_PUBLIC_API_URL || 'https://medicore-api-607l.onrender.com/api';
 type Role =
   | 'admin'
   | 'receptionist'
@@ -22,6 +21,7 @@ type User = {
   patientId?: string;
 };
 
+ 
 type Patient = {
   id: string;
   patient_number: string;
